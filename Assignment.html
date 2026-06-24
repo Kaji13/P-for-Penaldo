@@ -1,60 +1,586 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Movie Ticket Booking</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare Hospital</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: #0d6efd;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      background: #0b5ed7;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0d6efd;
+    }
+
+    .hero {
+      background: #e7f1ff;
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 100%;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0d6efd;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 5px;
+    }
+
+    .btn:hover {
+      background: #0b5ed7;
+    }
+
+    .about-content {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-content img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #dee2e6;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      color: #0d6efd;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .doctor-card {
+      text-align: center;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .doctor-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .departments-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .department-item {
+      background: #0d6efd;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 25px;
+    }
+
+    .appointment-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .form-actions input {
+      padding: 10px 20px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .form-actions input[type="submit"] {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    .form-actions input[type="reset"] {
+      background: #6c757d;
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      border-left: 4px solid #0d6efd;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-card strong {
+      color: #0d6efd;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #212529;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #6ea8fe;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .about-content {
+        flex-direction: column;
+      }
+
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .doctors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .doctors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 35px 15px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<h2>Movie Ticket Booking</h2>
+  <header>
+    <div class="header-top">
+      Emergency: +1 800 123 4567 | Open 24/7
+    </div>
+    <nav>
+      <div class="logo">MediCare Hospital</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<form>
+  <section class="hero" id="home">
+    <h1>Your Health, Our Priority</h1>
+    <p>Quality healthcare with experienced doctors and modern facilities.</p>
+    <a href="#appointment" class="btn">Book Appointment</a>
+  </section>
 
-  Full Name:<br>
-  <input type="text" name="fullname"><br><br>
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about-content">
+      <img src="https://via.placeholder.com/400x250/0d6efd/ffffff?text=Hospital" alt="Hospital building">
+      <div>
+        <p>MediCare Hospital has been serving the community for over 20 years. We provide compassionate care using the latest medical technology.</p>
+        <br>
+        <p>Our team of skilled professionals is dedicated to your well-being, from routine checkups to specialized treatments.</p>
+      </div>
+    </div>
+  </section>
 
-  Email Address:<br>
-  <input type="email" name="email"><br><br>
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency services for urgent medical needs.</p>
+      </div>
+      <div class="service-card">
+        <h3>Laboratory</h3>
+        <p>Accurate diagnostic tests with fast results.</p>
+      </div>
+      <div class="service-card">
+        <h3>Surgery</h3>
+        <p>Advanced surgical procedures in modern operating rooms.</p>
+      </div>
+      <div class="service-card">
+        <h3>Pharmacy</h3>
+        <p>Full-service pharmacy with prescription delivery.</p>
+      </div>
+      <div class="service-card">
+        <h3>Physiotherapy</h3>
+        <p>Rehabilitation and pain management programs.</p>
+      </div>
+      <div class="service-card">
+        <h3>Child Care</h3>
+        <p>Specialized pediatric care for infants and children.</p>
+      </div>
+    </div>
+  </section>
 
-  Phone Number:<br>
-  <input type="tel" name="phone"><br><br>
+  <section id="doctors">
+    <h2>Our Doctors</h2>
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <img src="https://via.placeholder.com/100/0d6efd/ffffff?text=DR" alt="Dr. Smith">
+        <h3>Dr. John Smith</h3>
+        <p>Cardiologist</p>
+      </div>
+      <div class="doctor-card">
+        <img src="https://via.placeholder.com/100/0d6efd/ffffff?text=DR" alt="Dr. Patel">
+        <h3>Dr. Sarah Patel</h3>
+        <p>Pediatrician</p>
+      </div>
+      <div class="doctor-card">
+        <img src="https://via.placeholder.com/100/0d6efd/ffffff?text=DR" alt="Dr. Lee">
+        <h3>Dr. Michael Lee</h3>
+        <p>Neurologist</p>
+      </div>
+      <div class="doctor-card">
+        <img src="https://via.placeholder.com/100/0d6efd/ffffff?text=DR" alt="Dr. Khan">
+        <h3>Dr. Emily Khan</h3>
+        <p>Dermatologist</p>
+      </div>
+    </div>
+  </section>
 
-  Select Movie:<br>
-  <select name="movie">
-    <option>Avengers</option>
-    <option>Inception</option>
-    <option>Dune</option>
-  </select><br><br>
+  <section id="departments">
+    <h2>Departments</h2>
+    <div class="departments-list">
+      <span class="department-item">Cardiology</span>
+      <span class="department-item">Neurology</span>
+      <span class="department-item">Orthopedics</span>
+      <span class="department-item">Pediatrics</span>
+      <span class="department-item">Dermatology</span>
+      <span class="department-item">Radiology</span>
+      <span class="department-item">Oncology</span>
+      <span class="department-item">Gynecology</span>
+    </div>
+  </section>
 
-  Select Date:<br>
-  <input type="date" name="date"><br><br>
+  <section id="appointment">
+    <h2>Book an Appointment</h2>
+    <form class="appointment-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" name="department">
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>Dermatology</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+      <div class="form-actions">
+        <input type="submit" value="Book Appointment">
+        <input type="reset" value="Reset">
+      </div>
+    </form>
+  </section>
 
-  Select Show Time:<br>
-  <select name="showtime">
-    <option>10:00 AM</option>
-    <option>1:00 PM</option>
-    <option>7:00 PM</option>
-  </select><br><br>
+  <section id="records">
+    <h2>Patient Records</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Doctor</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P001</td>
+            <td>Alice Johnson</td>
+            <td>34</td>
+            <td>Cardiology</td>
+            <td>Dr. John Smith</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td>P002</td>
+            <td>Robert Brown</td>
+            <td>45</td>
+            <td>Neurology</td>
+            <td>Dr. Michael Lee</td>
+            <td>Discharged</td>
+          </tr>
+          <tr>
+            <td>P003</td>
+            <td>Maria Garcia</td>
+            <td>28</td>
+            <td>Pediatrics</td>
+            <td>Dr. Sarah Patel</td>
+            <td>Active</td>
+          </tr>
+          <tr>
+            <td>P004</td>
+            <td>James Wilson</td>
+            <td>52</td>
+            <td>Orthopedics</td>
+            <td>Dr. Emily Khan</td>
+            <td>Under Treatment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  Number of Tickets:<br>
-  <input type="number" name="tickets" min="1" max="10"><br><br>
+  <section id="testimonials">
+    <h2>Patient Testimonials</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>"Excellent care and friendly staff. I felt safe and well looked after."</p>
+        <strong>- Alice Johnson</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Quick appointment booking and professional doctors. Highly recommended."</p>
+        <strong>- Robert Brown</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Clean facilities and modern equipment. Best hospital in the area."</p>
+        <strong>- Maria Garcia</strong>
+      </div>
+    </div>
+  </section>
 
-  Seat Type:<br>
-  <input type="radio" name="seat" value="Regular"> Regular<br>
-  <input type="radio" name="seat" value="VIP"> VIP<br>
-  <input type="radio" name="seat" value="Premium"> Premium<br><br>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><strong>Address:</strong> 123 Health Street, Medical City</p>
+        <p><strong>Phone:</strong> +1 800 123 4567</p>
+        <p><strong>Email:</strong> info@medicare.com</p>
+        <p><strong>Hours:</strong> Mon - Sun, 24/7</p>
+      </div>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" name="contact-name">
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Your Email</label>
+          <input type="email" id="contact-email" name="contact-email">
+        </div>
+        <div class="form-group">
+          <label for="contact-msg">Message</label>
+          <textarea id="contact-msg" name="contact-msg" rows="4"></textarea>
+        </div>
+        <input type="submit" value="Send Message" class="btn">
+      </form>
+    </div>
+  </section>
 
-  Food Options:<br>
-  <input type="checkbox" name="food" value="Popcorn"> Popcorn<br>
-  <input type="checkbox" name="food" value="Cold Drink"> Cold Drink<br>
-  <input type="checkbox" name="food" value="Nachos"> Nachos<br><br>
-
-  Special Request:<br>
-  <textarea rows="4" cols="40" name="request"></textarea><br><br>
-
-  <input type="submit" value="Book Tickets">
-  <input type="reset" value="Reset">
-
-</form>
+  <footer>
+    <p>&copy; 2026 MediCare Hospital. All rights reserved.</p>
+    <p><a href="#home">Back to Top</a></p>
+  </footer>
 
 </body>
 </html>
